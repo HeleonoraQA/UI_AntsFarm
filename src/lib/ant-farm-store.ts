@@ -11,7 +11,7 @@ const defaultData: AntFarmData = {
   updatedAt: new Date().toISOString(),
 };
 
-function normalizeData(raw: unknown): AntFarmData {
+export function normalizeData(raw: unknown): AntFarmData {
   const obj = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const queenName =
     typeof (obj.queen as { name?: unknown } | undefined)?.name === "string" &&
