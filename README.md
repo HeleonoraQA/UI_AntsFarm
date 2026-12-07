@@ -57,4 +57,4 @@ npm run dev
 
 **Результат:**
 - `npx playwright test` проходит локально: **3 passed**.
-- Генерируется отчёт `playwright-report/` (артефакты Playwright добавлены в `.gitignore`).
+- Скриншоты/отчёт Playwright: см. папку [`screenshots/`](./screenshots/).
