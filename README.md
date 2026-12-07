@@ -58,3 +58,19 @@ npm run dev
 **Результат:**
 - `npx playwright test` проходит локально: **3 passed**.
 - Скриншоты/отчёт Playwright: см. папку [`screenshots/`](./screenshots/).
+
+### 4. Интеграция CI/CD в GitHub Actions (линтер + юнит-тесты + e2e + npm audit)
+
+**Что сделано:**
+- Настроен workflow `.github/workflows/ci.yml`, запускаемый на `pull_request` в ветку `main`.
+- Pipeline разбит на отдельные jobs:
+  - `lint` — установка зависимостей (`npm ci`) и проверка линтером (`npm run lint`).
+  - `test` — запуск юнит-тестов (`npm test`) после успешного `lint`.
+  - `e2e` — установка браузеров Playwright и запуск e2e-тестов (`npx playwright test`) после успешного `test`; отчёт `playwright-report/` загружается как artifact (`actions/upload-artifact`, `if: always()`).
+  - `audit` — проверка зависимостей на уязвимости (`npm audit --audit-level=high`).
+- Для ветки `main` предусмотрена блокировка мерджа при падении обязательных проверок (Required status checks: `lint`, `test`, `e2e`).
+
+**Результат:**
+- CI автоматически запускается на каждый PR в `main`.
+- При падении любого обязательного job мердж PR блокируется (кнопка merge недоступна до прохождения checks).
+- В пайплайне отдельно контролируются качество кода (lint), корректность логики (unit tests), ключевые пользовательские сценарии (Playwright e2e) и безопасность зависимостей (`npm audit`).
