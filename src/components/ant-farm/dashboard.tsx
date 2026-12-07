@@ -33,7 +33,6 @@ import {
 } from "@/components/ui/card";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -110,37 +109,36 @@ function CountUpNumber({
   duration?: number;
   className?: string;
 }) {
-  const [display, setDisplay] = useState(() => (value <= 1 ? value : 1));
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
-    if (value <= 1) {
-      setDisplay(value);
-      return;
-    }
+    if (value <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    if (typeof window !== "undefined") {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (reduceMotion.matches) {
-        setDisplay(value);
-        return;
-      }
-    }
-
-    setDisplay(1);
+    let timeoutId = 0;
     const startTime = Date.now();
-    const intervalId = window.setInterval(() => {
+    const tick = () => {
       const progress = Math.min((Date.now() - startTime) / duration, 1);
-      const current = Math.round(1 + (value - 1) * progress);
-      setDisplay(current);
-      if (progress >= 1) {
-        window.clearInterval(intervalId);
+      setDisplay(Math.round(1 + (value - 1) * progress));
+      if (progress < 1) {
+        timeoutId = window.setTimeout(tick, 32);
       }
-    }, 32);
+    };
 
-    return () => window.clearInterval(intervalId);
+    timeoutId = window.setTimeout(() => {
+      setDisplay(1);
+      timeoutId = window.setTimeout(tick, 32);
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [value, duration]);
 
-  return <span className={className}>{display}</span>;
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const shown = value <= 1 || reduceMotion ? value : display;
+
+  return <span className={className}>{shown}</span>;
 }
 
 function QueenEditor({ currentName }: { currentName: string }) {
