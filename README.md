@@ -17,6 +17,26 @@ npm run dev
 
 > На Vercel изменения колонии не сохраняются между запросами/деплоями, так как `data.json` хранится в файловой системе рантайма. Для постоянного хранения нужно внешнее хранилище.
 
+## Упаковка (Docker)
+
+Проект упакован для запуска в контейнере:
+- `Dockerfile` — multi-stage сборка (Node.js 20 Alpine): установка зависимостей → сборка Next.js (`output: standalone`) → production-запуск (`node server.js`).
+- `docker-compose.yml` — сервис `app` с пробросом порта `3000:3000` и volume `./data.json:/app/data.json` для сохранения данных колонии между перезапусками контейнера.
+- `.dockerignore` — исключает `node_modules`, `.next`, артефакты тестов/CI, `.env*` и служебные файлы из Docker-контекста.
+
+Запуск:
+
+```bash
+docker compose up --build
+```
+
+После запуска приложение доступно на [http://localhost:3000](http://localhost:3000) (health check: [http://localhost:3000/api/health](http://localhost:3000/api/health)).
+
+**Скриншот успешного запуска:**
+
+![Успешный запуск после docker compose up --build](./screenshots/docker-compose-up.png)
+
+
 ### 1. Настройка независимого AI review-агента (CodeRabbit)
 
 **Что сделано:**
