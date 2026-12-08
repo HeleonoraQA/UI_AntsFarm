@@ -75,3 +75,19 @@ npm run dev
 - При падении любого обязательного job мердж PR блокируется (кнопка merge недоступна до прохождения checks).
 - В пайплайне отдельно контролируются качество кода (lint), корректность логики (unit tests), ключевые пользовательские сценарии (Playwright e2e) и безопасность зависимостей (`npm audit`).
 - Подтверждение (скриншоты): [зелёный pipeline](./screenshots/ci-green-pipeline.png), [merge заблокирован при красном CI](./screenshots/pr-merge-blocked-red-ci.png).
+
+### 5. Настройка health check и мониторинг
+
+**Что сделано:**
+- Добавлен liveness-endpoint `GET /api/health` (`src/app/api/health/route.ts`): возвращает `200` и JSON со статусом сервиса (`status`, `timestamp`, `uptimeSec`, `version`, `env`), заголовки `Cache-Control: no-store`.
+- Добавлен readiness-endpoint `GET /api/health/ready` (`src/app/api/health/ready/route.ts`): проверяет доступность чтения данных приложения (`data.json`); при норме возвращает `200` (`ready`), при проблеме — `503` (`not_ready`).
+- Настроен внешний мониторинг в **UptimeRobot** (free):
+  - тип: **HTTPS**
+  - URL: `https://ants-farm.vercel.app/api/health`
+  - интервал проверки: **5 минут**
+  - уведомления: **email**
+
+**Результат:**
+- Прод-сервис имеет выделенный health-check URL для ручной проверки и внешнего мониторинга.
+- UptimeRobot регулярно пингует `/api/health` и показывает статус доступности прод-деплоя; при сбое настроено email-уведомление.
+- Подтверждение: [скриншот дашборда UptimeRobot](./screenshots/uptimerobot-monitor.png).
