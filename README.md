@@ -91,3 +91,21 @@ npm run dev
 - Прод-сервис имеет выделенный health-check URL для ручной проверки и внешнего мониторинга.
 - UptimeRobot регулярно пингует `/api/health` и показывает статус доступности прод-деплоя; при сбое настроено email-уведомление.
 - Подтверждение: [скриншот дашборда UptimeRobot](./screenshots/uptimerobot-monitor.png).
+
+### 6. Security-аудит: OWASP-проверка кода, аудит зависимостей
+
+**Что сделано:**
+- **Аудит зависимостей:** в CI (`.github/workflows/ci.yml`) настроен job `audit` с проверкой `npm audit --audit-level=high` на каждый PR в `main`; дополнительно добавлен `Dependabot` (`.github/dependabot.yml`) для авто-PR по обновлениям npm-зависимостей и GitHub Actions.
+- **OWASP-проверка кода (SAST):** добавлен workflow CodeQL (`.github/workflows/codeql.yml`, `javascript-typescript`, `security-extended`) для автоматического анализа кода при PR/push в `main` и по расписанию.
+- **Проверка секретов:** выполнена локальная проверка репозитория/истории git на утечки (private keys, токены GitHub/AWS/OpenAI, hardcoded passwords) — совпадений не найдено; в `.gitignore` исключены `.env*` и `*.pem`. В GitHub включены Secret scanning и Push protection.
+- Проведён локальный security-аудит (npm audit + проверка секретов + ручной OWASP-обзор кода).
+
+**Результат:**
+- `npm audit`: уязвимостей не найдено (**0 vulnerabilities**).
+- Секреты в репозитории/истории не обнаружены.
+- По ручному OWASP-обзору критичных проблем в коде не выявлено (валидация входных данных, отсутствие XSS/`eval`, фиксированный путь к `data.json`, health endpoints без утечки чувствительных данных).
+- Автоматические security-проверки настроены в репозитории (npm audit в CI, CodeQL workflow, Dependabot; Secret scanning/Push protection включены).
+
+**Отчёт security-аудита (скриншот):**
+
+![Security audit report](./screenshots/security-audit-report.png)
