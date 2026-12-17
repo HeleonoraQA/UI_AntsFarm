@@ -1,0 +1,57 @@
+name: Health Monitor
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: https://ants-farm.vercel.app
+    steps:
+      - name: Check /api/health
+        shell: bash
+        run: |
+          if ! http_code=$(curl -sS -o body -w '%{http_code}' "$BASE_URL/api/health"); then
+            echo "FAIL: could not reach GET $BASE_URL/api/health"
+            exit 1
+          fi
+          if [ "$http_code" != "200" ]; then
+            echo "FAIL: GET $BASE_URL/api/health returned HTTP $http_code (expected 200)"
+            echo "Response body:"
+            cat body
+            exit 1
+          fi
+          if ! grep -Eq '"status"[[:space:]]*:[[:space:]]*"ok"' body; then
+            echo 'FAIL: GET $BASE_URL/api/health did not contain "status":"ok"'
+            echo "Response body:"
+            cat body
+            exit 1
+          fi
+          echo "PASS: $BASE_URL/api/health is OK"
+
+      - name: Check /api/health/ready
+        shell: bash
+        run: |
+          if ! http_code=$(curl -sS -o body -w '%{http_code}' "$BASE_URL/api/health/ready"); then
+            echo "FAIL: could not reach GET $BASE_URL/api/health/ready"
+            exit 1
+          fi
+          if [ "$http_code" != "200" ]; then
+            echo "FAIL: GET $BASE_URL/api/health/ready returned HTTP $http_code (expected 200)"
+            echo "Response body:"
+            cat body
+            exit 1
+          fi
+          if ! grep -Eq '"status"[[:space:]]*:[[:space:]]*"ready"' body; then
+            echo 'FAIL: GET $BASE_URL/api/health/ready did not contain "status":"ready"'
+            echo "Response body:"
+            cat body
+            exit 1
+          fi
+          echo "PASS: $BASE_URL/api/health/ready is ready"
