@@ -1,0 +1,46 @@
+## Orchestrator (window 11:30:00-11:45:00 +03:00)
+
+# Session metrics
+
+| Session | Title | Messages | Assistant msgs | Input | Output | Reasoning | Cache read | Cache write | Total tokens | Cost | Wall clock (s) | First msg | Last msg |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| ses_dafd25f13ffedHBNKkn2a02Q4d | ����� � ������� � UI_AntsFarm | 52 | 44 | 128 557 | 10 838 | 3 744 | 4 252 672 | 0 | 4 395 811 | 0.0000 | 778.5 | 2026-12-17T11:31:51+03:00 | 2026-12-17T11:44:50+03:00 |
+
+## Totals
+
+```json
+{
+  "input_tokens": 128557,
+  "output_tokens": 10838,
+  "reasoning_tokens": 3744,
+  "cache_read_tokens": 4252672,
+  "cache_write_tokens": 0,
+  "total_tokens": 4395811,
+  "cost": 0.0,
+  "assistant_messages": 44
+}
+```
+
+## Subagents (full sessions)
+
+# Session metrics
+
+| Session | Title | Messages | Assistant msgs | Input | Output | Reasoning | Cache read | Cache write | Total tokens | Cost | Wall clock (s) | First msg | Last msg |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| ses_d7cdd8705ffeEaRV26xgnZUHva | Task A ants API | 24 | 22 | 47 304 | 3 707 | 1 748 | 298 496 | 0 | 351 255 | 0.0000 | 163.4 | 2026-12-17T11:33:24+03:00 | 2026-12-17T11:36:07+03:00 |
+| ses_d7cdd8702ffeb5inEXHRHUMbI7 | Task B health monitor | 19 | 17 | 48 806 | 2 528 | 2 330 | 180 224 | 0 | 233 888 | 0.0000 | 112.7 | 2026-12-17T11:33:24+03:00 | 2026-12-17T11:35:17+03:00 |
+
+## Totals
+
+```json
+{
+  "input_tokens": 96110,
+  "output_tokens": 6235,
+  "reasoning_tokens": 4078,
+  "cache_read_tokens": 478720,
+  "cache_write_tokens": 0,
+  "total_tokens": 585143,
+  "cost": 0.0,
+  "assistant_messages": 39
+}
+```
