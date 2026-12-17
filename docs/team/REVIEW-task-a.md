@@ -1,30 +1,30 @@
-# QA Review — Task A (GET /api/ants)
+# QA Review — Задача A (`GET /api/ants`)
 
-## Reviewer
-- Orchestrator (QA gate)
+## Ревьюер
+- Оркестратор (QA-гейт)
 
-## Checklist
-- [x] Acceptance criteria met (`GET /api/ants` returns colony data + stats)
-- [x] Scope respected (only route + test + handoff in task branch)
-- [x] `npm run lint` passes
-- [x] `npm test` passes (17 tests total, includes 3 route tests)
-- [x] `npm run build` passes (reported by agent; route built as dynamic)
-- [x] Error paths / edge cases covered (store throw + non-Error throw)
-- [x] No secrets or sensitive data exposed (safe 500 message)
-- [x] Handoff updated (`docs/team/HANDOFF-task-a.md`)
+## Чеклист
+- [x] Критерии приёмки выполнены (`GET /api/ants` возвращает данные колонии + статистику)
+- [x] Объём соблюдён (только route + тест + handoff в ветке задачи)
+- [x] `npm run lint` проходит
+- [x] `npm test` проходит (всего 17 тестов, включая 3 теста route)
+- [x] `npm run build` проходит (подтверждено агентом; роут собран как dynamic)
+- [x] Покрыты error paths / граничные случаи (ошибка store + non-Error throw)
+- [x] Нет секретов и утечек чувствительных данных (безопасный ответ 500)
+- [x] Handoff обновлён (`docs/team/HANDOFF-task-a.md`)
 
-## Findings
-### Blockers
-- None.
+## Находки
+### Блокеры
+- Нет.
 
-### Non-blocking notes
-- Route file contains a UTF-8 BOM (did not break lint/tests/build; harmless but can be normalized later).
-- 500 path is mainly defensive because `readAntFarmData()` already normalizes/falls back for corrupt/missing data.
+### Неблокирующие замечания
+- В `route.ts` есть UTF-8 BOM (на lint/test/build не повлиял; можно нормализовать позже).
+- Путь 500 в основном защитный, т.к. `readAntFarmData()` уже нормализует/возвращает fallback при битых/отсутствующих данных.
 
-## Decision
+## Решение
 - [x] APPROVE
 - [ ] BLOCK
 
-## Evidence
-- Inspected commit `c7ea119` in `AntsFarm-wt-task-a` (`src/app/api/ants/route.ts`, `src/app/api/ants/route.test.ts`).
-- Re-ran in worktree: `npm run lint` PASS, `npm test` PASS (4 files / 17 tests).
+## Доказательства
+- Проверен коммит `c7ea119` в `AntsFarm-wt-task-a` (`src/app/api/ants/route.ts`, `src/app/api/ants/route.test.ts`).
+- Повторно запущено в worktree: `npm run lint` PASS, `npm test` PASS (4 файла / 17 тестов).

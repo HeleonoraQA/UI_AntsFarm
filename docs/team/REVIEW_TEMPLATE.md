@@ -1,28 +1,28 @@
-# QA Review — <task>
+# QA Review — <задача>
 
-## Reviewer
-- Agent/Role:
+## Ревьюер
+- Агент/роль:
 
-## Checklist
-- [ ] Acceptance criteria met
-- [ ] Scope respected (no unrelated changes)
-- [ ] `npm run lint` passes
-- [ ] `npm test` passes
-- [ ] `npm run build` passes (if applicable)
-- [ ] Error paths / edge cases covered
-- [ ] No secrets or sensitive data exposed
-- [ ] Docs/handoff updated
+## Чеклист
+- [ ] Критерии приёмки выполнены
+- [ ] Объём соблюдён (нет лишних изменений)
+- [ ] `npm run lint` проходит
+- [ ] `npm test` проходит
+- [ ] `npm run build` проходит (если применимо)
+- [ ] Покрыты error paths / граничные случаи
+- [ ] Нет секретов и утечек чувствительных данных
+- [ ] Документация/handoff обновлены
 
-## Findings
-### Blockers
+## Находки
+### Блокеры
 - 
 
-### Non-blocking notes
+### Неблокирующие замечания
 - 
 
-## Decision
+## Решение
 - [ ] APPROVE
 - [ ] BLOCK
 
-## Evidence
+## Доказательства
 - 

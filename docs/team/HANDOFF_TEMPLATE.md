@@ -1,34 +1,34 @@
-# Handoff — <task>
+# Handoff — <задача>
 
-## Goal
+## Цель
 - 
 
-## Scope (what this task owns)
+## Объём (что входит в задачу)
 - 
 
-## Changes
-- Files changed:
+## Изменения
+- Изменённые файлы:
   - 
-- Summary:
+- Кратко:
   - 
 
-## How to verify
-Commands run:
+## Как проверить
+Команды:
 ```bash
 # ...
 ```
-Results:
+Результат:
 - 
 
-## Evidence
-- (logs / screenshot / CI run / output)
+## Доказательства
+- (логи / скриншот / CI / вывод команд)
 
-## Risks / Follow-ups
+## Риски / долги
 - 
 
-## Status
-- [ ] Ready for QA review
-- [ ] Ready to merge
+## Статус
+- [ ] Готово к QA/review
+- [ ] Готово к merge
 
-## Next owner
-- Orchestrator / QA agent: ...
+## Следующий владелец
+- Оркестратор / QA агент: ...

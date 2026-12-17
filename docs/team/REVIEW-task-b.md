@@ -1,29 +1,29 @@
-# QA Review — Task B (Health monitor cron workflow)
+# QA Review — Задача B (cron health-monitor workflow)
 
-## Reviewer
-- Orchestrator (QA gate)
+## Ревьюер
+- Оркестратор (QA-гейт)
 
-## Checklist
-- [x] Acceptance criteria met (schedule `*/30 * * * *`, `workflow_dispatch`, checks `/api/health` and `/api/health/ready`)
-- [x] Scope respected (only workflow + handoff in task branch)
-- [x] YAML validated (`npx -y js-yaml ...` exit code 0)
-- [x] Fails on non-200 / unhealthy JSON (`status":"ok"` / `"status":"ready"`)
-- [x] No secrets or sensitive data exposed
-- [x] Minimal permissions (`contents: read`)
-- [x] Handoff updated (`docs/team/HANDOFF-task-b.md`)
+## Чеклист
+- [x] Критерии приёмки выполнены (`schedule */30 * * * *`, `workflow_dispatch`, проверки `/api/health` и `/api/health/ready`)
+- [x] Объём соблюдён (только workflow + handoff в ветке задачи)
+- [x] YAML валиден (`npx -y js-yaml ...`, код выхода 0)
+- [x] Падает при не-200 / невалидном статусе (`"status":"ok"` / `"status":"ready"`)
+- [x] Нет секретов и утечек чувствительных данных
+- [x] Минимальные permissions (`contents: read`)
+- [x] Handoff обновлён (`docs/team/HANDOFF-task-b.md`)
 
-## Findings
-### Blockers
-- None.
+## Находки
+### Блокеры
+- Нет.
 
-### Non-blocking notes
-- `jq` is assumed available on `ubuntu-latest` (true today; acceptable).
-- Workflow monitors live production URL, so failures may reflect real outages (intended).
+### Неблокирующие замечания
+- Используется `jq` (есть на `ubuntu-latest`; допустимо).
+- Workflow мониторит живой прод-URL, поэтому падения могут отражать реальные сбои (это ожидаемо).
 
-## Decision
+## Решение
 - [x] APPROVE
 - [ ] BLOCK
 
-## Evidence
-- Inspected commit `86c33c2` in `AntsFarm-wt-task-b` (`.github/workflows/health-monitor.yml`).
-- Handoff reports YAML parse PASS via `js-yaml`.
+## Доказательства
+- Проверен коммит `86c33c2` в `AntsFarm-wt-task-b` (`.github/workflows/health-monitor.yml`).
+- Handoff фиксирует успешную проверку YAML через `js-yaml`.

@@ -1,35 +1,35 @@
-# Metrics: 1 agent vs team
+# Метрики: 1 агент vs команда
 
-## Run
-- Date: 2026-12-17
-- Project: UI_AntsFarm
-- Tasks:
-  - Task A — `GET /api/ants` endpoint + tests (`feat/task-a-ants-api`)
-  - Task B — `.github/workflows/health-monitor.yml` cron/dispatch workflow (`chore/task-b-health-monitor`)
+## Прогон
+- Дата: 2026-12-17
+- Проект: UI_AntsFarm
+- Задачи:
+  - Задача A — `GET /api/ants` endpoint + тесты (`feat/task-a-ants-api`)
+  - Задача B — cron workflow `health-monitor` (`chore/task-b-health-monitor`)
 
-## Measurements
+## Замеры
 
-| Metric | 1 agent (sequential, baseline estimate) | Team (orchestrator + 2 specialists) |
+| Метрика | 1 агент (последовательно, оценка) | Команда (оркестратор + 2 специалиста) |
 |---|---:|---:|
-| Wall-clock time (setup → integration merged) | ~7-9 min (est.) | **~4 min 11 sec** (`11:32:48` → `11:36:59` +03:00) |
-| Task execution window | ~5 min 20 sec (sum, sequential) | **~2 min 51 sec** parallel window (`~11:33:05` launch → `11:35:54` last task commit) |
-| Active execution time (sum) | ~5 min 20 sec (est.) | ~5 min 21 sec (Task A ~2m49s + Task B ~1m58s) + orchestrator QA/integration ~1m |
-| Token/usage (session totals) | 1 session (all work) — token counter not exposed in harness | 3 sessions total (1 orchestrator + 2 background `general` subagents) — per-session token counters not exposed in harness |
-| Manual interventions | 1 (same operator) | 1 (orchestrator), agents autonomous after prompts |
-| Rework/review fixes | 0 (est.) | 0 (both tasks approved on first QA pass) |
-| Merge conflicts | 0 | 0 (isolated worktrees, non-overlapping files) |
-| QA checks after integration | lint/test/build | lint/test/build (PASS) |
+| Wall-clock (настройка → интеграция в main) | ~7–9 мин (оценка) | **~4 мин 11 сек** (`11:32:48` → `11:36:59 +03:00`) |
+| Окно выполнения задач | ~5 мин 20 сек (сумма, последовательно) | **~2 мин 51 сек** параллельно (`~11:33:05` запуск → `11:35:54` последний коммит задачи) |
+| Активное время (сумма) | ~5 мин 20 сек (оценка) | ~5 мин 21 сек (A ~2м49с + B ~1м58с) + QA/интеграция оркестратора ~1м |
+| Токены/usage (по сессиям) | 1 сессия — счётчик токенов в harness не экспонируется | 3 сессии (1 оркестратор + 2 фоновых `general` subagent) — per-session счётчик токенов в harness не экспонируется |
+| Ручные вмешательства | 1 (тот же оператор) | 1 (оркестратор); агенты работали автономно после промпта |
+| Переделки/правки после review | 0 (оценка) | 0 (обе задачи APPROVE с первого прохода QA) |
+| Конфликты merge | 0 | 0 (изолированные worktrees, непересекающиеся файлы) |
+| QA-проверки после интеграции | lint/test/build | lint/test/build (PASS) |
 
-## Notes
-- "1 agent" baseline is an estimate for the same scope done sequentially by one session (no parallelism). Wall-clock is higher because Task A and Task B cannot overlap.
-- Team run used isolated git worktrees and role-specific handoff artifacts; QA/review was performed by orchestrator before integration.
-- Token usage was **not exposed** by the runtime for this session/subagent breakdown; proxy metric recorded = number of agent sessions and wall-clock.
+## Примечания
+- База «1 агент» — оценка для того же объёма работ, выполненного последовательно одной сессией (без параллелизма).
+- Командный прогон использовал изолированные git worktrees и handoff-артефакты; QA/review выполнен оркестратором до интеграции.
+- Точные токены по сессиям runtime не показал; зафиксирован proxy-показатель — количество сессий/агентов и wall-clock время.
 
-## Evidence
+## Доказательства
 - Git timestamps:
   - `08f392b 2026-12-17 11:32:48 +0300 chore: add team orchestration templates`
-  - `86c33c2 2026-12-17 11:35:03 +0300 chore: add scheduled health monitor workflow` (Task B)
-  - `c7ea119 2026-12-17 11:35:54 +0300 feat(api): add GET /api/ants endpoint with tests` (Task A)
+  - `86c33c2 2026-12-17 11:35:03 +0300 chore: add scheduled health monitor workflow` (Задача B)
+  - `c7ea119 2026-12-17 11:35:54 +0300 feat(api): add GET /api/ants endpoint with tests` (Задача A)
   - `b493314 2026-12-17 11:36:48 +0300 docs: add QA reviews for parallel tasks`
   - `56a0bd1 2026-12-17 11:36:54 +0300 merge: integrate Task A ants API`
   - `f73c583 2026-12-17 11:36:59 +0300 merge: integrate Task B health monitor workflow`
@@ -37,5 +37,5 @@
   - `C:\Users\Admin\Documents\AntsFarm-wt-task-a` (`feat/task-a-ants-api`)
   - `C:\Users\Admin\Documents\AntsFarm-wt-task-b` (`chore/task-b-health-monitor`)
 - QA: `docs/team/REVIEW-task-a.md` (APPROVE), `docs/team/REVIEW-task-b.md` (APPROVE)
-- Post-integration checks: `npm run lint` PASS, `npm test` PASS (4 files / 17 tests), `npm run build` PASS (`/api/ants` present)
-- Background workflow: `.github/workflows/health-monitor.yml` (`*/30 * * * *` + `workflow_dispatch`)
+- Проверки после интеграции: `npm run lint` PASS, `npm test` PASS (4 файла / 17 тестов), `npm run build` PASS (`/api/ants` присутствует)
+- Фоновый workflow: `.github/workflows/health-monitor.yml` (`*/30 * * * *` + `workflow_dispatch`)
